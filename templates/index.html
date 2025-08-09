@@ -547,6 +547,407 @@
     [data-theme="dark"] .news-image-fallback {
         background: linear-gradient(135deg, var(--accent-color-dark), var(--accent-color));
     }
+
+    /* Causes Section Styles */
+    .causes-section {
+        background-color: var(--bg-primary);
+        padding: 4rem 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .causes-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .causes-container h2 {
+        font-size: 2.2rem;
+        margin-bottom: 2rem;
+        color: var(--accent-color);
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .causes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+    }
+
+    .cause-card {
+        background-color: var(--bg-secondary);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .cause-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .cause-image-container {
+        position: relative;
+        height: 200px;
+        overflow: hidden;
+    }
+
+    .cause-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .cause-card:hover .cause-image {
+        transform: scale(1.05);
+    }
+
+    .cause-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.7));
+    }
+
+    .cause-card h3 {
+        padding: 1rem;
+        margin: 0;
+        color: var(--text-primary);
+        font-size: 1.2rem;
+    }
+
+    .cause-card p {
+        padding: 0 1rem 1rem;
+        margin: 0;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+        .causes-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .causes-container h2 {
+            font-size: 1.8rem;
+        }
+    }
+
+    /* Multi-Hazard Early Warning System styles */
+    .disaster-alerts-container {
+        max-width: 1200px;
+        margin: 1rem auto 2rem;
+        padding: 5.5rem;
+        padding-top: 1rem;
+        background-color: var(--bg-secondary);
+        border-radius: 12px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        animation: fadeIn 0.5s ease-out;
+    }
+    [data-theme="dark"] .disaster-alerts-container {
+        box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+    .disaster-alerts-container h2 {
+        font-size: 2.2rem;
+        margin-bottom: 1.5rem;
+        color: var(--accent-color);
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    .disaster-alerts-container h2 i {
+        font-size: 2rem;
+    }
+    .disaster-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.1rem;
+        margin-bottom: 2rem;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 1.2rem;
+    }
+    .tab-btn {
+        padding: 0.6rem 1.2rem;
+        background: var(--bg-primary);
+        border: 1px solid var(--border-color);
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 0.95rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        color: var(--text-primary);
+    }
+    [data-theme="dark"] .tab-btn {
+        box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+    .tab-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    [data-theme="dark"] .tab-btn:hover {
+        box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+    }
+    .tab-btn.active {
+        background: var(--accent-color);
+        color: white;
+        border-color: var(--accent-color);
+        box-shadow: 0 4px 8px rgba(var(--accent-color-rgb), 0.3);
+    }
+    .tab-content {
+        display: none;
+        animation: fadeIn 0.4s ease-out;
+    }
+    .tab-content.active {
+        display: block;
+    }
+    .alerts-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.6rem;
+        max-height: calc(3 * 300px); /* Set maximum height for 3 rows */
+        overflow-y: auto; /* Add scrolling for overflow */
+        padding-right: 1rem; /* Add padding for scrollbar */
+    }
+
+    /* Style the scrollbar for better appearance */
+    .alerts-grid::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .alerts-grid::-webkit-scrollbar-track {
+        background: var(--bg-secondary);
+        border-radius: 4px;
+    }
+
+    .alerts-grid::-webkit-scrollbar-thumb {
+        background: var(--accent-color);
+        border-radius: 4px;
+    }
+
+    [data-theme="dark"] .alerts-grid::-webkit-scrollbar-track {
+        background: var(--bg-primary);
+    }
+
+    [data-theme="dark"] .alerts-grid::-webkit-scrollbar-thumb {
+        background: var(--accent-color-dark);
+    }
+
+    .disaster-alert {
+        min-height: 280px; /* Set consistent height for alerts */
+        display: flex;
+        flex-direction: column;
+        padding: 1.5rem;
+        border-radius: 12px;
+        background-color: var(--bg-primary);
+        border-left: 5px solid;
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+        position: relative;
+        overflow: hidden;
+    }
+    [data-theme="dark"] .disaster-alert {
+        box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    }
+    .disaster-alert::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(255,255,255,0.05), transparent);
+        pointer-events: none;
+    }
+    [data-theme="dark"] .disaster-alert::before {
+        background: linear-gradient(135deg, rgba(255,255,255,0.03), transparent);
+    }
+    .disaster-alert:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    }
+    [data-theme="dark"] .disaster-alert:hover {
+        box-shadow: 0 8px 15px rgba(0,0,0,0.3);
+    }
+    .disaster-alert.earthquake { border-color: #e74c3c; }
+    .disaster-alert.flood { border-color: #3498db; }
+    .disaster-alert.cyclone { border-color: #9b59b6; }
+    .disaster-alert.landslide { border-color: #8e44ad; }
+    .disaster-alert.heatwave { border-color: #e67e22; }
+    .disaster-alert.tsunami { border-color: #16a085; }
+    
+    .disaster-alert h3 {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        margin-bottom: 0.8rem;
+        font-size: 1.3rem;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
+    .disaster-alert h3 i {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba(var(--accent-color-rgb), 0.1);
+        border-radius: 50%;
+        font-size: 1.1rem;
+    }
+    [data-theme="dark"] .disaster-alert.earthquake h3 i { color: #ff6b6b; background-color: rgba(231, 76, 60, 0.15); }
+    [data-theme="dark"] .disaster-alert.flood h3 i { color: #74b9ff; background-color: rgba(52, 152, 219, 0.15); }
+    [data-theme="dark"] .disaster-alert.cyclone h3 i { color: #a29bfe; background-color: rgba(155, 89, 182, 0.15); }
+    [data-theme="dark"] .disaster-alert.landslide h3 i { color: #9c88ff; background-color: rgba(142, 68, 173, 0.15); }
+    [data-theme="dark"] .disaster-alert.heatwave h3 i { color: #ffa502; background-color: rgba(230, 126, 34, 0.15); }
+    [data-theme="dark"] .disaster-alert.tsunami h3 i { color: #55efc4; background-color: rgba(22, 160, 133, 0.15); }
+    
+    .disaster-alert .location {
+        font-weight: normal;
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        margin-bottom: 0.8rem;
+        padding-left: 2.5rem;
+    }
+    .disaster-alert p {
+        margin: 0.8rem 0;
+        font-size: 1rem;
+        color: var(--text-secondary);
+        line-height: 1.5;
+    }
+    .disaster-alert .alert-meta {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+        margin-top: 1.2rem;
+        border-top: 1px solid var(--border-color);
+        padding-top: 1rem;
+    }
+    .disaster-alert .alert-meta span {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+    .disaster-alert .alert-meta span i {
+        font-size: 0.9rem;
+        opacity: 0.7;
+    }
+    [data-theme="dark"] .disaster-alert .alert-meta span i {
+        opacity: 0.9;
+    }
+    .disaster-alert .risk-level {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: bold;
+        margin-left: auto;
+        letter-spacing: 0.5px;
+    }
+    .risk-level.high { 
+        background-color: rgba(231, 76, 60, 0.15); 
+        color: #e74c3c; 
+        border: 1px solid rgba(231, 76, 60, 0.3);
+    }
+    .risk-level.medium { 
+        background-color: rgba(230, 126, 34, 0.15); 
+        color: #e67e22; 
+        border: 1px solid rgba(230, 126, 34, 0.3);
+    }
+    .risk-level.low { 
+        background-color: rgba(46, 204, 113, 0.15); 
+        color: #2ecc71; 
+        border: 1px solid rgba(46, 204, 113, 0.3);
+    }
+    [data-theme="dark"] .risk-level.high { 
+        background-color: rgba(231, 76, 60, 0.2); 
+        color: #ff6b6b; 
+        border: 1px solid rgba(231, 76, 60, 0.4);
+    }
+    [data-theme="dark"] .risk-level.medium { 
+        background-color: rgba(230, 126, 34, 0.2); 
+        color: #ffa502; 
+        border: 1px solid rgba(230, 126, 34, 0.4);
+    }
+    [data-theme="dark"] .risk-level.low { 
+        background-color: rgba(46, 204, 113, 0.2); 
+        color: #55efc4; 
+        border: 1px solid rgba(46, 204, 113, 0.4);
+    }
+    
+    .no-alerts {
+        padding: 3rem 2rem;
+        text-align: center;
+        background-color: var(--bg-primary);
+        border-radius: 12px;
+        color: var(--text-secondary);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+    [data-theme="dark"] .no-alerts {
+        box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    }
+    .no-alerts i {
+        font-size: 2.5rem;
+        color: var(--accent-color);
+        margin-bottom: 1rem;
+        display: block;
+    }
+    .loading {
+        text-align: center;
+        padding: 3rem 2rem;
+        color: var(--text-secondary);
+    }
+    .loading::after {
+        content: '';
+        display: block;
+        width: 40px;
+        height: 40px;
+        margin: 1rem auto 0;
+        border-radius: 50%;
+        border: 3px solid var(--border-color);
+        border-top-color: var(--accent-color);
+        animation: spin 1s linear infinite;
+    }
+    @media (max-width: 768px) {
+        .disaster-alerts-container {
+            padding: 1.5rem;
+            margin: 1.5rem auto 3rem;
+        }
+        .disaster-alerts-container h2 {
+            font-size: 1.8rem;
+        }
+        .disaster-tabs {
+            justify-content: center;
+            gap: 0.5rem;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .tab-btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.85rem;
+        }
+        .alerts-grid {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        .disaster-alert {
+            padding: 1.2rem;
+        }
+        .disaster-alert h3 {
+            font-size: 1.2rem;
+        }
+    }
 </style>
 {% endblock %}
 
@@ -566,7 +967,7 @@
                 <div class="hero-content">
                     <h1>Predicting Landslides Before They Happen</h1>
                     <p>Our AI-driven system combines real-time monitoring with advanced machine learning to provide early warnings and protect communities from landslide disasters.</p>
-                    <a href="{{ url_for('predict') }}" class="cta-button">
+                    <a href="{{ url_for('predict_page') }}" class="cta-button">
                         <i class="fas fa-chart-line"></i>
                         Try Prediction Model
                     </a>
@@ -587,20 +988,56 @@
                     </div>
                 </div>
                 <div class="news-grid" id="newsContainer">
-                    <div class="loading-spinner">
-                        <div class="spinner-trail">
-                            <div></div>
-                            <div></div>
-                            <div></div>
-                            <div></div>
+                    <!-- News content will be dynamically loaded -->
+                </div>
+            </div>
+        </section>
+
+       
+
+        <!-- Causes of Landslides Section -->
+        <section class="causes-section">
+            <div class="causes-container">
+                <h2><i class="fas fa-exclamation-triangle"></i> Causes of Landslides</h2>
+                <div class="causes-grid">
+                    <div class="cause-card">
+                        <div class="cause-image-container">
+                            <img src="{{ url_for('static', filename='images/causes/rainfall.jfif') }}" alt="Heavy Rainfall" class="cause-image">
+                            <div class="cause-overlay"></div>
                         </div>
+                        <h3>Heavy Rainfall</h3>
+                        <p>Excess rain weakens slopes</p>
+                    </div>
+                    <div class="cause-card">
+                        <div class="cause-image-container">
+                            <img src="{{ url_for('static', filename='images/causes/deforestration.jfif') }}" alt="Deforestation" class="cause-image">
+                            <div class="cause-overlay"></div>
+                        </div>
+                        <h3>Deforestation</h3>
+                        <p>Tree removal reduces soil stability</p>
+                    </div>
+                    <div class="cause-card">
+                        <div class="cause-image-container">
+                            <img src="{{ url_for('static', filename='images/causes/earthquake.jfif') }}" alt="Earthquakes" class="cause-image">
+                            <div class="cause-overlay"></div>
+                        </div>
+                        <h3>Earthquakes</h3>
+                        <p>Seismic activity can trigger landslides</p>
+                    </div>
+                    <div class="cause-card">
+                        <div class="cause-image-container">
+                            <img src="{{ url_for('static', filename='images/causes/humanactivity.jfif') }}" alt="Human Activities" class="cause-image">
+                            <div class="cause-overlay"></div>
+                        </div>
+                        <h3>Human Activities</h3>
+                        <p>Construction and mining disturb soil layers</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Introduction Section -->
-        <section class="intro-section">
+         <!-- Introduction Section -->
+         <section class="intro-section">
             <div class="intro-container">
                 <div class="intro-content">
                     <h2><i class="fas fa-shield-alt"></i>Understanding Landslide Prediction</h2>
@@ -642,25 +1079,6 @@
         <div id="map-container">
             <h2>Landslide Locations</h2>
             <div id="map"></div>
-        </div>
-
-        <!-- Statistics section -->
-        <div class="stats-container">
-            <div class="stat-card">
-                <i class="fas fa-exclamation-triangle fa-2x" style="color: var(--danger-color)"></i>
-                <div class="stat-number">150</div>
-                <p>Active Landslide Zones</p>
-            </div>
-            <div class="stat-card">
-                <i class="fas fa-cloud-rain fa-2x" style="color: var(--accent-color)"></i>
-                <div class="stat-number">85%</div>
-                <p>Rainfall-Related Cases</p>
-            </div>
-            <div class="stat-card">
-                <i class="fas fa-users fa-2x" style="color: var(--warning-color)"></i>
-                <div class="stat-number">10K+</div>
-                <p>People Protected</p>
-            </div>
         </div>
     </div>
 </div>
@@ -730,27 +1148,16 @@
             
             marker.bindPopup(popupContent);
         });
-
-        // Add zoom control
-        map.zoomControl.setPosition('bottomright');
-
-        // Add scale control
-        L.control.scale().addTo(map);
     }
+
+    // Initialize map when page loads
+    document.addEventListener('DOMContentLoaded', mapInit);
 
     // News functionality
-    let newsUpdateInterval;
-
-    function createFallbackImage(title) {
-        const safeTitle = title.replace(/'/g, "\\'").replace(/"/g, '\\"');
-        return `<div class="news-image-fallback">${safeTitle}</div>`;
-    }
-
     async function fetchNews() {
         const newsContainer = document.getElementById('newsContainer');
         const refreshBtn = document.querySelector('.refresh-btn i');
         
-        // Start loading animation
         refreshBtn.classList.add('rotating');
         
         try {
@@ -797,31 +1204,28 @@
                         </div>
                     `;
                 }).join('');
-
-                // Update last updated text
-                if (data.metadata) {
-                    document.querySelector('.last-updated-text').textContent = 
-                        `Last updated: ${formatDate(data.metadata.timestamp)}`;
-                }
             } else {
                 newsContainer.innerHTML = `
-                    <div class="alert alert-info" style="grid-column: 1/-1; text-align: center; padding: 2rem;">
+                    <div class="alert alert-info">
                         <i class="fas fa-info-circle"></i>
-                        No recent news available at the moment.
+                        No recent news available.
                     </div>
                 `;
             }
         } catch (error) {
             newsContainer.innerHTML = `
-                <div class="alert alert-danger" style="grid-column: 1/-1; text-align: center; padding: 2rem;">
+                <div class="alert alert-danger">
                     <i class="fas fa-exclamation-circle"></i>
-                    Error fetching news updates. Please try again later.
+                    Error fetching news updates.
                 </div>
             `;
         } finally {
-            // Stop loading animation
             refreshBtn.classList.remove('rotating');
         }
+    }
+
+    function createFallbackImage(title) {
+        return `<div class="news-image-fallback">${title}</div>`;
     }
 
     function formatDate(dateString) {
@@ -829,7 +1233,6 @@
         const now = new Date();
         const diff = now - date;
         
-        // If less than 24 hours, show relative time
         if (diff < 24 * 60 * 60 * 1000) {
             const hours = Math.floor(diff / (60 * 60 * 1000));
             if (hours < 1) {
@@ -839,29 +1242,556 @@
             return `${hours} hours ago`;
         }
         
-        // Otherwise show date
         return date.toLocaleDateString('en-US', {
             month: 'short',
             day: 'numeric',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit'
+            year: 'numeric'
         });
     }
 
-    // Initialize both map and news feed
+    // Initialize news feed
     document.addEventListener('DOMContentLoaded', () => {
-        mapInit();
         fetchNews();
-        // Set up auto-refresh every 5 minutes
-        newsUpdateInterval = setInterval(fetchNews, 300000);
+        setInterval(fetchNews, 300000); // Auto-refresh every 5 minutes
+        fetchDisasterAlerts();
     });
 
-    // Clean up interval when leaving the page
-    window.addEventListener('beforeunload', () => {
-        if (newsUpdateInterval) {
-            clearInterval(newsUpdateInterval);
+    // Disaster Alerts functionality
+    async function fetchDisasterAlerts() {
+        const apiKey = '993f17d43b2c992c39cbc08040cf0ff5';
+        
+        // Disaster-prone cities categorized by hazard type
+        const disasterProneCities = {
+            earthquake: [
+                { name: "Srinagar", state: "Jammu & Kashmir", lat: 34.0837, lon: 74.7973 },
+                { name: "Shimla", state: "Himachal Pradesh", lat: 31.1048, lon: 77.1734 },
+                { name: "Dehradun", state: "Uttarakhand", lat: 30.3165, lon: 78.0322 },
+                { name: "Guwahati", state: "Assam", lat: 26.1445, lon: 91.7362 },
+                { name: "Patna", state: "Bihar", lat: 25.5941, lon: 85.1376 },
+                { name: "Bhuj", state: "Gujarat", lat: 23.2420, lon: 69.6669 },
+                { name: "Port Blair", state: "Andaman & Nicobar", lat: 11.6234, lon: 92.7265 }
+            ],
+            flood: [
+                { name: "Patna", state: "Bihar", lat: 25.5941, lon: 85.1376 },
+                { name: "Varanasi", state: "Uttar Pradesh", lat: 25.3176, lon: 82.9739 },
+                { name: "Kolkata", state: "West Bengal", lat: 22.5726, lon: 88.3639 },
+                { name: "Guwahati", state: "Assam", lat: 26.1445, lon: 91.7362 },
+                { name: "Bhubaneswar", state: "Odisha", lat: 20.2961, lon: 85.8245 },
+                { name: "Chandigarh", state: "Punjab & Haryana", lat: 30.7333, lon: 76.7794 },
+                { name: "Kochi", state: "Kerala", lat: 9.9312, lon: 76.2673 }
+            ],
+            cyclone: [
+                { name: "Puri", state: "Odisha", lat: 19.8133, lon: 85.8314 },
+                { name: "Kolkata", state: "West Bengal", lat: 22.5726, lon: 88.3639 },
+                { name: "Visakhapatnam", state: "Andhra Pradesh", lat: 17.6868, lon: 83.2185 },
+                { name: "Chennai", state: "Tamil Nadu", lat: 13.0827, lon: 80.2707 },
+                { name: "Mumbai", state: "Maharashtra", lat: 19.0760, lon: 72.8777 },
+                { name: "Surat", state: "Gujarat", lat: 21.1702, lon: 72.8311 }
+            ],
+            landslide: [
+                { name: "Nainital", state: "Uttarakhand", lat: 29.3919, lon: 79.4542 },
+                { name: "Shimla", state: "Himachal Pradesh", lat: 31.1048, lon: 77.1734 },
+                { name: "Gangtok", state: "Sikkim", lat: 27.3389, lon: 88.6065 },
+                { name: "Darjeeling", state: "West Bengal", lat: 27.0410, lon: 88.2663 },
+                { name: "Itanagar", state: "Arunachal Pradesh", lat: 27.0844, lon: 93.6053 },
+                { name: "Munnar", state: "Kerala", lat: 10.0889, lon: 77.0595 },
+                { name: "Coorg", state: "Karnataka", lat: 12.4244, lon: 75.7382 }
+            ],
+            heatwave: [
+                { name: "Jaipur", state: "Rajasthan", lat: 26.9124, lon: 75.7873 },
+                { name: "Gwalior", state: "Madhya Pradesh", lat: 26.2183, lon: 78.1828 },
+                { name: "Hyderabad", state: "Telangana", lat: 17.3850, lon: 78.4867 },
+                { name: "Bhubaneswar", state: "Odisha", lat: 20.2961, lon: 85.8245 },
+                { name: "Lucknow", state: "Uttar Pradesh", lat: 26.8467, lon: 80.9462 }
+            ],
+            tsunami: [
+                { name: "Port Blair", state: "Andaman & Nicobar", lat: 11.6234, lon: 92.7265 },
+                { name: "Chennai", state: "Tamil Nadu", lat: 13.0827, lon: 80.2707 },
+                { name: "Puducherry", state: "Puducherry", lat: 11.9416, lon: 79.8083 },
+                { name: "Puri", state: "Odisha", lat: 19.8133, lon: 85.8314 },
+                { name: "Visakhapatnam", state: "Andhra Pradesh", lat: 17.6868, lon: 83.2185 }
+            ]
+        };
+
+        try {
+            // Create alert container if it doesn't exist
+            if (!document.getElementById('disaster-alerts')) {
+                const alertContainer = document.createElement('div');
+                alertContainer.id = 'disaster-alerts';
+                alertContainer.className = 'disaster-alerts-container';
+                alertContainer.innerHTML = `
+                    <h2><i class="fas fa-exclamation-triangle"></i> Multi-Hazard Early Warning System</h2>
+                    <div class="disaster-tabs">
+                        <button class="tab-btn active" data-tab="all">All Alerts</button>
+                        <button class="tab-btn" data-tab="earthquake">Earthquake</button>
+                        <button class="tab-btn" data-tab="flood">Flood</button>
+                        <button class="tab-btn" data-tab="cyclone">Cyclone</button>
+                        <button class="tab-btn" data-tab="landslide">Landslide</button>
+                        <button class="tab-btn" data-tab="heatwave">Heatwave</button>
+                        <button class="tab-btn" data-tab="tsunami">Tsunami</button>
+                    </div>
+                    <div class="alerts-container">
+                        <div class="tab-content active" id="all-alerts">
+                            <div class="loading">Fetching disaster alerts...</div>
+                        </div>
+                        <div class="tab-content" id="earthquake-alerts"></div>
+                        <div class="tab-content" id="flood-alerts"></div>
+                        <div class="tab-content" id="cyclone-alerts"></div>
+                        <div class="tab-content" id="landslide-alerts"></div>
+                        <div class="tab-content" id="heatwave-alerts"></div>
+                        <div class="tab-content" id="tsunami-alerts"></div>
+                    </div>
+                `;
+                
+                // Insert after the causes section
+                const causesSection = document.querySelector('.causes-section');
+                causesSection.parentNode.insertBefore(alertContainer, causesSection.nextSibling);
+                
+                // Add styles
+                const style = document.createElement('style');
+                style.textContent = `
+                    .disaster-alerts-container {
+                        max-width: 1200px;
+                        margin: 2rem auto 4rem;
+                        padding: 6rem;
+                        padding-top: 3rem;
+                        background-color: var(--bg-secondary);
+                        border-radius: 15px;
+                        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+                        animation: fadeIn 0.5s ease-out;
+                    }
+                    .disaster-alerts-container h2 {
+                        font-size: 2.2rem;
+                        margin-bottom: 1.5rem;
+                        color: var(--accent-color);
+                        font-weight: 700;
+                        display: flex;
+                        align-items: center;
+                        gap: 1rem;
+                    }
+                    .disaster-alerts-container h2 i {
+                        font-size: 2rem;
+                    }
+                    .disaster-tabs {
+                        display: flex;
+                        flex-wrap: wrap;
+                        gap: 0.8rem;
+                        margin-bottom: 5rem;
+                        border-bottom: 1px solid var(--border-color);
+                        padding-bottom: 6.5rem;
+                    }
+                    .tab-btn {
+                        padding: 0.6rem 1.2rem;
+                        background: var(--bg-primary);
+                        border: 1px solid var(--border-color);
+                        border-radius: 30px;
+                        cursor: pointer;
+                        font-size: 0.95rem;
+                        font-weight: 500;
+                        transition: all 0.3s ease;
+                        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+                    }
+                    .tab-btn:hover {
+                        transform: translateY(-2px);
+                        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+                    }
+                    .tab-btn.active {
+                        background: var(--accent-color);
+                        color: white;
+                        border-color: var(--accent-color);
+                        box-shadow: 0 4px 8px rgba(var(--accent-color-rgb), 0.3);
+                    }
+                    .tab-content {
+                        display: none;
+                        animation: fadeIn 0.4s ease-out;
+                    }
+                    .tab-content.active {
+                        display: block;
+                    }
+                    .alerts-grid {
+                        display: grid;
+                        grid-template-columns: repeat(3, 1fr);
+                        gap: 1rem;
+                        max-height: calc(3 * 300px); /* Set maximum height for 3 rows */
+                        overflow-y: auto; /* Add scrolling for overflow */
+                        padding-right: 1rem; /* Add padding for scrollbar */
+                    }
+                    .disaster-alert {
+                        min-height: 280px; /* Set consistent height for alerts */
+                        display: flex;
+                        flex-direction: column;
+                        padding: 1.5rem;
+                        border-radius: 12px;
+                        background-color: var(--bg-primary);
+                        border-left: 5px solid;
+                        margin-bottom: 1rem;
+                        transition: all 0.3s ease;
+                        box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+                        position: relative;
+                        overflow: hidden;
+                    }
+                    .disaster-alert::before {
+                        content: '';
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+                        background: linear-gradient(135deg, rgba(255,255,255,0.05), transparent);
+                        pointer-events: none;
+                    }
+                    .disaster-alert:hover {
+                        transform: translateY(-5px);
+                        box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+                    }
+                    .disaster-alert.earthquake { border-color: #e74c3c; }
+                    .disaster-alert.flood { border-color: #3498db; }
+                    .disaster-alert.cyclone { border-color: #9b59b6; }
+                    .disaster-alert.landslide { border-color: #8e44ad; }
+                    .disaster-alert.heatwave { border-color: #e67e22; }
+                    .disaster-alert.tsunami { border-color: #16a085; }
+                    
+                    .disaster-alert h3 {
+                        display: flex;
+                        align-items: center;
+                        gap: 0.8rem;
+                        margin-bottom: 0.8rem;
+                        font-size: 1.3rem;
+                        font-weight: 600;
+                        color: var(--text-primary);
+                    }
+                    .disaster-alert h3 i {
+                        width: 32px;
+                        height: 32px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        background-color: rgba(var(--accent-color-rgb), 0.1);
+                        border-radius: 50%;
+                        font-size: 1.1rem;
+                    }
+                    .disaster-alert.earthquake h3 i { color: #e74c3c; background-color: rgba(231, 76, 60, 0.1); }
+                    .disaster-alert.flood h3 i { color: #3498db; background-color: rgba(52, 152, 219, 0.1); }
+                    .disaster-alert.cyclone h3 i { color: #9b59b6; background-color: rgba(155, 89, 182, 0.1); }
+                    .disaster-alert.landslide h3 i { color: #8e44ad; background-color: rgba(142, 68, 173, 0.1); }
+                    .disaster-alert.heatwave h3 i { color: #e67e22; background-color: rgba(230, 126, 34, 0.1); }
+                    .disaster-alert.tsunami h3 i { color: #16a085; background-color: rgba(22, 160, 133, 0.1); }
+                    
+                    .disaster-alert .location {
+                        font-weight: normal;
+                        color: var(--text-secondary);
+                        font-size: 0.95rem;
+                        margin-bottom: 0.8rem;
+                        padding-left: 2.5rem;
+                    }
+                    .disaster-alert p {
+                        margin: 0.8rem 0;
+                        font-size: 1rem;
+                        color: var(--text-secondary);
+                        line-height: 1.5;
+                    }
+                    .disaster-alert .alert-meta {
+                        display: flex;
+                        justify-content: space-between;
+                        flex-wrap: wrap;
+                        gap: 0.5rem;
+                        font-size: 0.9rem;
+                        color: var(--text-secondary);
+                        margin-top: 1.2rem;
+                        border-top: 1px solid var(--border-color);
+                        padding-top: 1rem;
+                    }
+                    .disaster-alert .alert-meta span {
+                        display: flex;
+                        align-items: center;
+                        gap: 0.4rem;
+                    }
+                    .disaster-alert .alert-meta span i {
+                        font-size: 0.9rem;
+                        opacity: 0.7;
+                    }
+                    .disaster-alert .risk-level {
+                        display: inline-flex;
+                        align-items: center;
+                        padding: 0.3rem 0.8rem;
+                        border-radius: 20px;
+                        font-size: 0.75rem;
+                        font-weight: bold;
+                        margin-left: auto;
+                        letter-spacing: 0.5px;
+                    }
+                    .risk-level.high { 
+                        background-color: rgba(231, 76, 60, 0.15); 
+                        color: #e74c3c; 
+                        border: 1px solid rgba(231, 76, 60, 0.3);
+                    }
+                    .risk-level.medium { 
+                        background-color: rgba(230, 126, 34, 0.15); 
+                        color: #e67e22; 
+                        border: 1px solid rgba(230, 126, 34, 0.3);
+                    }
+                    .risk-level.low { 
+                        background-color: rgba(46, 204, 113, 0.15); 
+                        color: #2ecc71; 
+                        border: 1px solid rgba(46, 204, 113, 0.3);
+                    }
+                    
+                    .no-alerts {
+                        padding: 3rem 2rem;
+                        text-align: center;
+                        background-color: var(--bg-primary);
+                        border-radius: 12px;
+                        color: var(--text-secondary);
+                        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+                    }
+                    .no-alerts i {
+                        font-size: 2.5rem;
+                        color: var(--accent-color);
+                        margin-bottom: 1rem;
+                        display: block;
+                    }
+                    .loading {
+                        text-align: center;
+                        padding: 3rem 2rem;
+                        color: var(--text-secondary);
+                    }
+                    .loading::after {
+                        content: '';
+                        display: block;
+                        width: 40px;
+                        height: 40px;
+                        margin: 1rem auto 0;
+                        border-radius: 50%;
+                        border: 3px solid var(--border-color);
+                        border-top-color: var(--accent-color);
+                        animation: spin 1s linear infinite;
+                    }
+                    @media (max-width: 768px) {
+                        .disaster-alerts-container {
+                            padding: 1.5rem;
+                            margin: 1.5rem auto 3rem;
+                        }
+                        .disaster-alerts-container h2 {
+                            font-size: 1.8rem;
+                        }
+                        .disaster-tabs {
+                            justify-content: center;
+                            gap: 0.5rem;
+                            padding-bottom: 1rem;
+                            margin-bottom: 1.5rem;
+                        }
+                        .tab-btn {
+                            padding: 0.5rem 1rem;
+                            font-size: 0.85rem;
+                        }
+                        .alerts-grid {
+                            grid-template-columns: 1fr;
+                            gap: 1rem;
+                        }
+                        .disaster-alert {
+                            padding: 1.2rem;
+                        }
+                        .disaster-alert h3 {
+                            font-size: 1.2rem;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                // Add tab functionality
+                document.querySelectorAll('.tab-btn').forEach(button => {
+                    button.addEventListener('click', () => {
+                        // Remove active class from all buttons and content
+                        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+                        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+                        
+                        // Add active class to clicked button and corresponding content
+                        button.classList.add('active');
+                        document.getElementById(`${button.dataset.tab}-alerts`).classList.add('active');
+                    });
+                });
+            }
+            
+            // Process each disaster type
+            const allAlertsContainer = document.getElementById('all-alerts');
+            allAlertsContainer.innerHTML = '<div class="loading">Fetching disaster alerts...</div>';
+            
+            let allAlertsHtml = '';
+            let alertsCount = 0;
+            
+            // Process each disaster type
+            for (const [disasterType, cities] of Object.entries(disasterProneCities)) {
+                const disasterContainer = document.getElementById(`${disasterType}-alerts`);
+                let disasterAlertsHtml = '';
+                let typeAlertsCount = 0;
+                
+                // Get icon based on disaster type
+                const getIcon = (type) => {
+                    const icons = {
+                        earthquake: 'fa-house-damage',
+                        flood: 'fa-water',
+                        cyclone: 'fa-wind',
+                        landslide: 'fa-mountain',
+                        heatwave: 'fa-temperature-high',
+                        tsunami: 'fa-water'
+                    };
+                    return icons[type] || 'fa-exclamation-triangle';
+                };
+                
+                // Process each city for this disaster type
+                for (const city of cities) {
+                    try {
+                        const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${city.lat}&lon=${city.lon}&appid=${apiKey}&units=metric`);
+                        const data = await response.json();
+                        
+                        // Determine risk level based on disaster type and weather conditions
+                        let riskLevel = 'low';
+                        let alertMessage = '';
+                        
+                        switch(disasterType) {
+                            case 'earthquake':
+                                // Earthquake risk is static (can't predict from weather)
+                                riskLevel = 'medium';
+                                alertMessage = 'Located in seismic zone IV/V. Be prepared for earthquakes.';
+                                break;
+                                
+                            case 'flood':
+                                if (data.rain && (data.rain['1h'] > 20 || data.rain['3h'] > 50)) {
+                                    riskLevel = 'high';
+                                    alertMessage = 'Heavy rainfall detected. High flood risk.';
+                                } else if (data.rain && (data.rain['1h'] > 10 || data.rain['3h'] > 25)) {
+                                    riskLevel = 'medium';
+                                    alertMessage = 'Moderate rainfall detected. Monitor water levels.';
+                                } else if (data.rain && (data.rain['1h'] > 8 || data.rain['3h'] > 20)) {
+                                    riskLevel = 'low';
+                                    alertMessage = 'Light rainfall detected. Low flood risk.';
+                                } else {
+                                    continue; // Skip if no rain
+                                }
+                                break;
+                                
+                            case 'cyclone':
+                                if (data.wind.speed > 20) {
+                                    riskLevel = 'high';
+                                    alertMessage = 'Strong winds detected. Possible cyclonic activity.';
+                                } else if (data.wind.speed > 10 && data.weather[0].main === 'Rain') {
+                                    riskLevel = 'medium';
+                                    alertMessage = 'Windy and rainy conditions. Monitor for cyclone updates.';
+                                } else if (data.wind.speed > 8) {
+                                    riskLevel = 'low';
+                                    alertMessage = 'Increased wind activity. Stay updated with weather reports.';
+                                } else {
+                                    continue; // Skip if no wind
+                                }
+                                break;
+                                
+                            case 'landslide':
+                                if (data.rain && (data.rain['1h'] > 15 || data.rain['3h'] > 40)) {
+                                    riskLevel = 'high';
+                                    alertMessage = 'Heavy rainfall in hilly area. High landslide risk.';
+                                } else if (data.rain && (data.rain['1h'] > 8 || data.rain['3h'] > 20)) {
+                                    riskLevel = 'medium';
+                                    alertMessage = 'Moderate rainfall in hilly area. Be alert for landslides.';
+                                } else if (data.rain && (data.rain['1h'] > 2 || data.rain['3h'] > 5)) {
+                                    riskLevel = 'low';
+                                    alertMessage = 'Light rainfall in landslide-prone area. Stay vigilant.';
+                                } else {
+                                    continue; // Skip if no rain
+                                }
+                                break;
+                                
+                            case 'heatwave':
+                                if (data.main.temp > 40) {
+                                    riskLevel = 'high';
+                                    alertMessage = 'Extreme temperatures detected. Severe heatwave conditions.';
+                                } else if (data.main.temp > 35) {
+                                    riskLevel = 'medium';
+                                    alertMessage = 'High temperatures detected. Heatwave conditions likely.';
+                                } else if (data.main.temp > 30) {
+                                    riskLevel = 'low';
+                                    alertMessage = 'Warm temperatures detected. Stay hydrated.';
+                                } else {
+                                    continue; // Skip if not hot
+                                }
+                                break;
+                                
+                            case 'tsunami':
+                                // Tsunami risk is static (can't predict from weather)
+                                if (Math.random() < 0.1) { // 10% chance to show tsunami alert for demo purposes
+                                    riskLevel = 'low';
+                                    alertMessage = 'Coastal area with tsunami risk. No current warnings.';
+                                } else {
+                                    continue; // Skip most of the time
+                                }
+                                break;
+                        }
+                        
+                        // Create alert HTML
+                        const alertHtml = `
+                            <div class="disaster-alert ${disasterType}">
+                                <h3>
+                                    <i class="fas ${getIcon(disasterType)}"></i>
+                                    ${city.name}
+                                    <span class="risk-level ${riskLevel}">${riskLevel.toUpperCase()}</span>
+                                </h3>
+                                <div class="location">${city.state}</div>
+                                <p>${alertMessage}</p>
+                                <p>Current weather: ${data.weather[0].description}</p>
+                                <div class="alert-meta">
+                                    <span><i class="fas fa-thermometer-half"></i> Temp: ${data.main.temp}°C</span>
+                                    <span><i class="fas fa-tint"></i> Humidity: ${data.main.humidity}%</span>
+                                    <span><i class="fas fa-wind"></i> Wind: ${data.wind.speed} m/s</span>
+                                </div>
+                            </div>
+                        `;
+                        
+                        disasterAlertsHtml += alertHtml;
+                        allAlertsHtml += alertHtml;
+                        typeAlertsCount++;
+                        alertsCount++;
+                    } catch (error) {
+                        console.error(`Error fetching data for ${city.name}:`, error);
+                    }
+                }
+                
+                // Update disaster-specific container
+                if (typeAlertsCount > 0) {
+                    disasterContainer.innerHTML = `<div class="alerts-grid">${disasterAlertsHtml}</div>`;
+                } else {
+                    disasterContainer.innerHTML = `
+                        <div class="no-alerts">
+                            <i class="fas fa-check-circle"></i>
+                            No ${disasterType} alerts at this time.
+                        </div>
+                    `;
+                }
+            }
+            
+            // Update all alerts container
+            if (alertsCount > 0) {
+                allAlertsContainer.innerHTML = `<div class="alerts-grid">${allAlertsHtml}</div>`;
+            } else {
+                allAlertsContainer.innerHTML = `
+                    <div class="no-alerts">
+                        <i class="fas fa-check-circle"></i>
+                        <p>No active alerts at this time.</p>
+                        <p>All monitored areas are currently stable.</p>
+                    </div>
+                `;
+            }
+            
+        } catch (error) {
+            console.error('Error in disaster alerts system:', error);
+            const allAlertsContainer = document.getElementById('all-alerts');
+            if (allAlertsContainer) {
+                allAlertsContainer.innerHTML = `
+                    <div class="no-alerts">
+                        <i class="fas fa-exclamation-circle"></i>
+                        Unable to fetch disaster alerts. Please try again later.
+                    </div>
+                `;
+            }
         }
-    });
+    }
 </script>
 {% endblock %} 

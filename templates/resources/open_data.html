@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}Open Data - Pred-Landslide{% endblock %}
+
+{% block extra_head %}
+<style>
+    .open-data-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background: var(--bg-secondary);
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .data-section {
+        margin-bottom: 3rem;
+    }
+    .data-section h2 {
+        color: var(--text-primary);
+        border-bottom: 2px solid var(--accent-color);
+        padding-bottom: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .dataset-card {
+        background: var(--bg-primary);
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .dataset-card h3 {
+        color: var(--text-primary);
+        margin-bottom: 1rem;
+    }
+    .dataset-meta {
+        display: flex;
+        gap: 2rem;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    .dataset-meta span {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .dataset-description {
+        color: var(--text-secondary);
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+    .download-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: var(--accent-color);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 5px;
+        text-decoration: none;
+        transition: background-color 0.3s;
+    }
+    .download-btn:hover {
+        background-color: var(--accent-color-dark);
+    }
+    .api-example {
+        background: var(--code-bg);
+        padding: 1rem;
+        border-radius: 5px;
+        margin: 1rem 0;
+        font-family: monospace;
+        color: var(--code-color);
+    }
+    .format-badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        background: var(--accent-color);
+        color: white;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        margin-right: 0.5rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="open-data-container">
+    <h1>Open Data</h1>
+    
+    <div class="data-section">
+        <h2>Available Datasets</h2>
+        
+        <div class="dataset-card">
+            <h3>Historical Landslide Events</h3>
+            <div class="dataset-meta">
+                <span><i class="fas fa-database"></i> Size: 2.3 GB</span>
+                <span><i class="fas fa-calendar"></i> Updated: Monthly</span>
+                <span><i class="fas fa-download"></i> Downloads: 1,247</span>
+            </div>
+            <div class="formats">
+                <span class="format-badge">CSV</span>
+                <span class="format-badge">JSON</span>
+                <span class="format-badge">GeoJSON</span>
+            </div>
+            <p class="dataset-description">
+                Comprehensive dataset of historical landslide events from 2010-2024, including location, date, casualties, economic impact, and environmental conditions leading to the event.
+            </p>
+            <a href="#" class="download-btn">
+                <i class="fas fa-download"></i> Download Dataset
+            </a>
+        </div>
+
+        <div class="dataset-card">
+            <h3>Environmental Monitoring Data</h3>
+            <div class="dataset-meta">
+                <span><i class="fas fa-database"></i> Size: 5.1 GB</span>
+                <span><i class="fas fa-calendar"></i> Updated: Daily</span>
+                <span><i class="fas fa-download"></i> Downloads: 3,892</span>
+            </div>
+            <div class="formats">
+                <span class="format-badge">CSV</span>
+                <span class="format-badge">NetCDF</span>
+                <span class="format-badge">HDF5</span>
+            </div>
+            <p class="dataset-description">
+                Daily environmental monitoring data including rainfall, soil moisture, temperature, and ground movement measurements from our sensor network.
+            </p>
+            <a href="#" class="download-btn">
+                <i class="fas fa-download"></i> Download Dataset
+            </a>
+        </div>
+    </div>
+
+    <div class="data-section">
+        <h2>API Access</h2>
+        <div class="dataset-card">
+            <h3>REST API Documentation</h3>
+            <p class="dataset-description">
+                Access our data programmatically through our REST API. Below is an example of how to fetch landslide risk data:
+            </p>
+            <div class="api-example">
+                <code>
+                    GET /api/predict<br>
+                    {<br>
+                    &nbsp;&nbsp;"rainfall_7d": 125.5642,<br>
+                    &nbsp;&nbsp;"soil_moisture": 68.93285,<br>
+                    &nbsp;&nbsp;"slope": 55.71875,<br>
+                    &nbsp;&nbsp;"ndvi": 1.701089,<br>
+                    &nbsp;&nbsp;"elevation": 626.6723<br>
+                    }
+                </code>
+            </div>
+            <a href="/documentation#api" class="download-btn">
+                <i class="fas fa-book"></i> View Full API Documentation
+            </a>
+        </div>
+    </div>
+
+    <div class="data-section">
+        <h2>Data Usage Policy</h2>
+        <div class="dataset-card">
+            <h3>Terms of Use</h3>
+            <p class="dataset-description">
+                All datasets are available under the Creative Commons Attribution 4.0 International License. You are free to:
+            </p>
+            <ul class="dataset-description">
+                <li>Share — copy and redistribute the material in any medium or format</li>
+                <li>Adapt — remix, transform, and build upon the material for any purpose</li>
+                <li>Attribution — You must give appropriate credit and indicate if changes were made</li>
+            </ul>
+            <a href="#" class="download-btn">
+                <i class="fas fa-gavel"></i> Read Full License
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %} 

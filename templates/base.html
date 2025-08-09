@@ -16,6 +16,49 @@
             updateThemeIcon(savedTheme);
         });
     </script>
+    <style>
+        /* Add this to your existing styles */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--accent-color);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 1000;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--accent-color-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-to-top i {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .back-to-top:hover i {
+            transform: translateY(-2px);
+        }
+    </style>
 </head>
 <body>
     <div class="navbar">
@@ -27,7 +70,7 @@
             <a href="/"><i class="fas fa-home"></i> Home</a>
             <a href="/weather"><i class="fas fa-cloud-sun-rain"></i> Weather</a>
             <a href="/predict"><i class="fas fa-chart-line"></i> Predict</a>
-            <a href="/map"><i class="fas fa-map-marked-alt"></i> Map</a>
+            <a href="/chatbot"><i class="fas fa-robot"></i> AI Chat</a>
             <a href="/more-info"><i class="fas fa-info-circle"></i> Research & Data</a>
             <a href="/contact"><i class="fas fa-envelope"></i> Contact Us</a>
             <button class="theme-toggle" onclick="toggleTheme()">
@@ -58,7 +101,6 @@
                     <li><a href="/"><i class="fas fa-chevron-right"></i> Home</a></li>
                     <li><a href="/weather"><i class="fas fa-chevron-right"></i> Weather</a></li>
                     <li><a href="/predict"><i class="fas fa-chevron-right"></i> Predict</a></li>
-                    <li><a href="/map"><i class="fas fa-chevron-right"></i> Map</a></li>
                     <li><a href="/more-info"><i class="fas fa-chevron-right"></i> More Info</a></li>
                 </ul>
             </div>
@@ -66,19 +108,19 @@
             <div class="footer-section">
                 <h3><i class="fas fa-info-circle"></i> Resources</h3>
                 <ul class="footer-links">
-                    <li><a href="#"><i class="fas fa-file-alt"></i> Documentation</a></li>
-                    <li><a href="#"><i class="fas fa-book"></i> Research Papers</a></li>
-                    <li><a href="#"><i class="fas fa-chart-bar"></i> Data Analysis</a></li>
-                    <li><a href="#"><i class="fas fa-database"></i> Open Data</a></li>
+                    <li><a href="/documentation"><i class="fas fa-file-alt"></i> Documentation</a></li>
+                    <li><a href="/research-papers"><i class="fas fa-book"></i> Research Papers</a></li>
+                    <li><a href="/data-analysis"><i class="fas fa-chart-bar"></i> Data Analysis</a></li>
+                    <li><a href="/open-data"><i class="fas fa-database"></i> Open Data</a></li>
                 </ul>
             </div>
 
             <div class="footer-section">
                 <h3><i class="fas fa-phone"></i> Contact</h3>
                 <ul class="footer-links">
-                    <li><i class="fas fa-envelope"></i> info@pred-landslide.org</li>
-                    <li><i class="fas fa-phone"></i> +1 (800) LANDSLIDE</li>
-                    <li><i class="fas fa-map-marker-alt"></i> Earth Science Building<br>Research Valley, 110001</li>
+                    <li><i class="fas fa-envelope"></i> landslidepredict@gmail.com</li>
+                    <li><i class="fas fa-phone"></i> +91 2462-269000</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Vishnupuri<br>Nanded, Maharashtra 431606</li>
                 </ul>
             </div>
         </div>
@@ -96,6 +138,11 @@
         <div class="parallax-layer layer-4" id="layer4"></div>
         <div class="parallax-layer layer-5" id="layer5"></div>
     </div>
+
+    <!-- Add this before the closing body tag -->
+    <button class="back-to-top" id="backToTop" title="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
 
     <script>
         function updateThemeIcon(theme) {
@@ -220,6 +267,29 @@
                 const scrolled = window.pageYOffset;
                 const background = document.querySelector('.animated-background');
                 background.style.transform = `translateY(${scrolled * 0.15}px)`; // Increased effect
+            });
+        });
+
+        // Add this to your existing scripts
+        document.addEventListener('DOMContentLoaded', function() {
+            const backToTopButton = document.getElementById('backToTop');
+            
+            // Show/hide button based on scroll position
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopButton.classList.add('show');
+                } else {
+                    backToTopButton.classList.remove('show');
+                }
+            });
+            
+            // Smooth scroll to top when clicked
+            backToTopButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
             });
         });
     </script>

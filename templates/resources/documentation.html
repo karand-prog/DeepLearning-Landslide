@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+
+{% block title %}Documentation - Pred-Landslide{% endblock %}
+
+{% block extra_head %}
+<style>
+    .documentation-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background: var(--bg-secondary);
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .doc-section {
+        margin-bottom: 2rem;
+    }
+    .doc-section h2 {
+        color: var(--text-primary);
+        border-bottom: 2px solid var(--accent-color);
+        padding-bottom: 0.5rem;
+        margin-bottom: 1rem;
+    }
+    .doc-section h3 {
+        color: var(--text-primary);
+        margin: 1.5rem 0 1rem;
+    }
+    .doc-section p, .doc-section li {
+        color: var(--text-secondary);
+        line-height: 1.6;
+    }
+    .api-endpoint {
+        background: var(--bg-primary);
+        padding: 1rem;
+        border-radius: 5px;
+        margin: 1rem 0;
+    }
+    .api-endpoint code {
+        color: var(--accent-color);
+    }
+    .parameter-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0;
+    }
+    .parameter-table th, .parameter-table td {
+        padding: 0.75rem;
+        border: 1px solid var(--border-color);
+        text-align: left;
+    }
+    .parameter-table th {
+        background: var(--bg-primary);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="documentation-container">
+    <h1>Pred-Landslide Documentation</h1>
+    
+    <div class="doc-section">
+        <h2>Overview</h2>
+        <p>Pred-Landslide is an advanced landslide prediction system that uses machine learning to assess landslide risks based on various environmental factors. The system combines satellite imagery analysis with ground-based measurements to provide accurate risk assessments.</p>
+    </div>
+
+    <div class="doc-section">
+        <h2>Features</h2>
+        <ul>
+            <li>Real-time weather monitoring and forecasting</li>
+            <li>Landslide risk prediction using CNN-LSTM hybrid model</li>
+            <li>Interactive chatbot for information and guidance</li>
+            <li>Comprehensive weather data visualization</li>
+            <li>Research-backed risk assessment algorithms</li>
+        </ul>
+    </div>
+
+    <div class="doc-section">
+        <h2>API Documentation</h2>
+        
+        <h3>Prediction API</h3>
+        <div class="api-endpoint">
+            <code>POST /api/predict</code>
+            <p>Predicts landslide risk based on environmental parameters.</p>
+            <h4>Parameters:</h4>
+            <table class="parameter-table">
+                <tr>
+                    <th>Parameter</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Range</th>
+                </tr>
+                <tr>
+                    <td>rainfall_7d</td>
+                    <td>float</td>
+                    <td>7-day cumulative rainfall</td>
+                    <td>100-370 mm</td>
+                </tr>
+                <tr>
+                    <td>soil_moisture</td>
+                    <td>float</td>
+                    <td>Soil moisture percentage</td>
+                    <td>45-95%</td>
+                </tr>
+                <tr>
+                    <td>slope</td>
+                    <td>float</td>
+                    <td>Terrain slope angle</td>
+                    <td>45-80 degrees</td>
+                </tr>
+                <tr>
+                    <td>ndvi</td>
+                    <td>float</td>
+                    <td>Normalized Difference Vegetation Index</td>
+                    <td>0.5-2.0</td>
+                </tr>
+                <tr>
+                    <td>elevation</td>
+                    <td>float</td>
+                    <td>Elevation above sea level</td>
+                    <td>280-690 meters</td>
+                </tr>
+            </table>
+        </div>
+
+        <h3>Weather API</h3>
+        <div class="api-endpoint">
+            <code>GET /api/weather</code>
+            <p>Retrieves weather data for a specific location.</p>
+            <h4>Parameters:</h4>
+            <table class="parameter-table">
+                <tr>
+                    <th>Parameter</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td>location</td>
+                    <td>string</td>
+                    <td>Location name (default: Purna,Maharashtra)</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="doc-section">
+        <h2>Model Architecture</h2>
+        <p>Our prediction system uses a hybrid CNN-LSTM architecture:</p>
+        <ul>
+            <li>CNN component processes satellite imagery</li>
+            <li>LSTM component analyzes temporal weather patterns</li>
+            <li>Dense layers combine both inputs for final prediction</li>
+            <li>Output provides risk probability and classification</li>
+        </ul>
+    </div>
+
+    <div class="doc-section">
+        <h2>Getting Started</h2>
+        <ol>
+            <li>Navigate to the Predict page</li>
+            <li>Enter environmental parameters</li>
+            <li>Submit for risk assessment</li>
+            <li>Review the detailed risk analysis</li>
+            <li>Follow provided recommendations</li>
+        </ol>
+    </div>
+</div>
+{% endblock %} 

@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: landslide-prediction
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: WEATHER_API_KEY
+        value: 8d148cc8420042a0ab484340250606
+      - key: FLASK_ENV
+        value: production
+      - key: PYTHON_VERSION
+        value: 3.9.19

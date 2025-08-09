@@ -1,0 +1,70 @@
+{
+    "qa_pairs": [
+        {
+            "questions": [
+                "what causes landslides",
+                "what are the main causes of landslides",
+                "why do landslides occur"
+            ],
+            "answer": "Landslides are primarily caused by several factors: 1) Heavy rainfall and water saturation of soil, 2) Earthquakes and seismic activity, 3) Steep slopes and unstable terrain, 4) Deforestation and removal of vegetation, 5) Human activities like construction and mining. These factors can work individually or combine to trigger a landslide event."
+        },
+        {
+            "questions": [
+                "how to prevent landslides",
+                "what are landslide prevention methods",
+                "landslide prevention measures"
+            ],
+            "answer": "To prevent landslides, several measures can be taken: 1) Install proper drainage systems to manage water flow, 2) Build retaining walls and ground support structures, 3) Maintain natural vegetation and avoid deforestation, 4) Monitor slope stability and soil conditions, 5) Implement land-use regulations and avoid construction in high-risk areas, 6) Regular risk assessment and early warning systems."
+        },
+        {
+            "questions": [
+                "what are the warning signs of a landslide",
+                "how to identify potential landslide",
+                "landslide warning signs"
+            ],
+            "answer": "Key warning signs of an impending landslide include: 1) Cracks appearing in the ground or on walls, 2) Sudden changes in ground water levels, 3) Tilting of trees, poles, or fences, 4) Unusual sounds like cracking wood or rolling rocks, 5) Water breaking through the ground surface in new locations, 6) Doors or windows sticking for the first time, 7) Rapid increase in creek water levels."
+        },
+        {
+            "questions": [
+                "what to do during a landslide",
+                "how to survive a landslide",
+                "landslide safety measures",
+                "emergency response during landslide"
+            ],
+            "answer": "During a landslide: 1) Evacuate immediately if safe to do so, 2) Move to higher ground away from the slide path, 3) Stay alert and listen for unusual sounds, 4) If trapped, stay calm and call for help, 5) Avoid river valleys and low-lying areas, 6) Listen to official instructions and emergency broadcasts, 7) Help others if possible without endangering yourself."
+        },
+        {
+            "questions": [
+                "how to assess landslide risk",
+                "landslide risk assessment",
+                "evaluate landslide danger"
+            ],
+            "answer": "Landslide risk assessment involves: 1) Analyzing slope angles and terrain characteristics, 2) Evaluating soil type and composition, 3) Assessing rainfall patterns and drainage systems, 4) Reviewing historical landslide data in the area, 5) Examining vegetation cover and land use, 6) Considering human activities and construction impact, 7) Using geological surveys and expert analysis."
+        },
+        {
+            "questions": [
+                "what are the types of landslides",
+                "different kinds of landslides",
+                "landslide classifications"
+            ],
+            "answer": "Main types of landslides include: 1) Rotational slides - curved surface movements, 2) Translational slides - material moves along a flat surface, 3) Rock falls - sudden falling of rocks, 4) Debris flows - rapid movements of loose material, 5) Mudflows - liquid flows of fine material, 6) Creep - slow, steady downward movement of soil."
+        },
+        {
+            "questions": [
+                "what to do after a landslide",
+                "post landslide actions",
+                "recovery after landslide"
+            ],
+            "answer": "After a landslide: 1) Stay away from the slide area, 2) Check for injured or trapped people, 3) Listen to emergency instructions, 4) Watch for flooding, 5) Report broken utilities, 6) Check building foundation and surrounding land for damage, 7) Replant damaged ground as soon as possible, 8) Contact authorities for assessment and assistance."
+        },
+        {
+            "questions": [
+                "landslide prone areas",
+                "where do landslides occur",
+                "high risk landslide locations"
+            ],
+            "answer": "Landslides commonly occur in: 1) Steep hillsides and mountain regions, 2) Areas with loose or weak soil, 3) Previously affected landslide zones, 4) Regions with high rainfall, 5) Areas affected by wildfires, 6) Places with significant human modification, 7) Earthquake-prone regions, 8) Coastal areas with wave erosion."
+        }
+    ],
+    "default_response": "I can help you with information about landslides. Try asking about causes, prevention, warning signs, safety measures, or risk assessment. If you're not sure what to ask, you can start with 'What causes landslides?' or 'How to prevent landslides?'"
+}

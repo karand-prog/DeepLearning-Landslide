@@ -491,9 +491,17 @@
                 fetchWeather(new Event('submit'));
             }, UPDATE_INTERVAL);
         }
-        document.querySelector('.auto-update-toggle').textContent = 
-            weatherUpdateInterval ? 'Stop Auto-update' : 'Start Auto-update';
-        document.querySelector('.fa-sync').classList.toggle('fa-spin');
+        
+        // Safely update UI elements if they exist
+        const toggleButton = document.querySelector('.auto-update-toggle');
+        const syncIcon = document.querySelector('.fa-sync');
+        
+        if (toggleButton) {
+            toggleButton.textContent = weatherUpdateInterval ? 'Stop Auto-update' : 'Start Auto-update';
+        }
+        if (syncIcon) {
+            syncIcon.classList.toggle('fa-spin');
+        }
     }
 
     // Function to get color based on rainfall amount and severity

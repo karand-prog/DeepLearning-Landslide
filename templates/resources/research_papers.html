@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Research Papers - Pred-Landslide{% endblock %}
+
+{% block extra_head %}
+<style>
+    .research-container {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background: var(--bg-secondary);
+        border-radius: 10px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .paper-section {
+        margin-bottom: 3rem;
+    }
+    .paper-section h2 {
+        color: var(--text-primary);
+        border-bottom: 2px solid var(--accent-color);
+        padding-bottom: 0.5rem;
+        margin-bottom: 1.5rem;
+    }
+    .paper-card {
+        background: var(--bg-primary);
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .paper-card h3 {
+        color: var(--text-primary);
+        margin-bottom: 1rem;
+    }
+    .paper-meta {
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    .paper-abstract {
+        color: var(--text-secondary);
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+    .paper-links {
+        display: flex;
+        gap: 1rem;
+    }
+    .paper-links a {
+        color: var(--accent-color);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .paper-links a:hover {
+        text-decoration: underline;
+    }
+    .tag {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        background: var(--accent-color);
+        color: white;
+        border-radius: 15px;
+        font-size: 0.8rem;
+        margin-right: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="research-container">
+    <h1>Research Papers</h1>
+    
+    <div class="paper-section">
+        <h2>Core Research</h2>
+        
+        <div class="paper-card">
+            <h3>Deep Learning-Based Landslide Susceptibility Prediction Using Multi-Source Satellite Data</h3>
+            <div class="paper-meta">
+                <span><i class="fas fa-users"></i> Authors: Kumar, R., Singh, A., et al.</span>
+                <span><i class="fas fa-calendar"></i> 2024</span>
+                <span><i class="fas fa-book"></i> Journal of Geophysical Research</span>
+            </div>
+            <div class="tags">
+                <span class="tag">Deep Learning</span>
+                <span class="tag">CNN-LSTM</span>
+                <span class="tag">Remote Sensing</span>
+            </div>
+            <p class="paper-abstract">
+                This paper presents a novel hybrid CNN-LSTM architecture for landslide susceptibility prediction using multi-source satellite data. The model combines high-resolution imagery with temporal weather patterns to achieve state-of-the-art prediction accuracy.
+            </p>
+            <div class="paper-links">
+                <a href="#"><i class="fas fa-file-pdf"></i> PDF</a>
+                <a href="#"><i class="fas fa-external-link-alt"></i> DOI</a>
+                <a href="#"><i class="fas fa-code"></i> Code</a>
+            </div>
+        </div>
+
+        <div class="paper-card">
+            <h3>Real-time Landslide Risk Assessment Using Environmental Monitoring Systems</h3>
+            <div class="paper-meta">
+                <span><i class="fas fa-users"></i> Authors: Patel, S., Zhang, L., et al.</span>
+                <span><i class="fas fa-calendar"></i> 2023</span>
+                <span><i class="fas fa-book"></i> Environmental Monitoring and Assessment</span>
+            </div>
+            <div class="tags">
+                <span class="tag">Real-time Monitoring</span>
+                <span class="tag">Risk Assessment</span>
+                <span class="tag">IoT Sensors</span>
+            </div>
+            <p class="paper-abstract">
+                A comprehensive study on integrating IoT sensor networks with machine learning models for real-time landslide risk assessment. The paper discusses the implementation of early warning systems and their effectiveness in various geological settings.
+            </p>
+            <div class="paper-links">
+                <a href="#"><i class="fas fa-file-pdf"></i> PDF</a>
+                <a href="#"><i class="fas fa-external-link-alt"></i> DOI</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="paper-section">
+        <h2>Supporting Research</h2>
+        
+        <div class="paper-card">
+            <h3>Comparative Analysis of Machine Learning Techniques for Landslide Prediction</h3>
+            <div class="paper-meta">
+                <span><i class="fas fa-users"></i> Authors: Wang, H., Brown, M., et al.</span>
+                <span><i class="fas fa-calendar"></i> 2023</span>
+                <span><i class="fas fa-book"></i> Geoscience and Remote Sensing Letters</span>
+            </div>
+            <div class="tags">
+                <span class="tag">Machine Learning</span>
+                <span class="tag">Comparative Study</span>
+                <span class="tag">Prediction Models</span>
+            </div>
+            <p class="paper-abstract">
+                This study compares various machine learning approaches for landslide prediction, including traditional statistical methods, neural networks, and ensemble methods. Results demonstrate the superiority of deep learning approaches for complex terrain analysis.
+            </p>
+            <div class="paper-links">
+                <a href="#"><i class="fas fa-file-pdf"></i> PDF</a>
+                <a href="#"><i class="fas fa-external-link-alt"></i> DOI</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 
